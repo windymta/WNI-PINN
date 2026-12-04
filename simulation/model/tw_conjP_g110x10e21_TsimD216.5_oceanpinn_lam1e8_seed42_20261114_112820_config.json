@@ -1,0 +1,63 @@
+{
+    "model_architecture": "Sparse_OceanPINN_3D_Sine",
+    "baseline": true,
+    "paper_reference": [
+        "Park et al. ICASSP 2025 - OceanPINN envelope smoothing",
+        "Park JASA 2025 - Physics-informed ML for MFP"
+    ],
+    "network": {
+        "type": "plainsine",
+        "num_layers": 5,
+        "hidden_neurons": 256,
+        "omega_0": null,
+        "note": "neurons increased 160\u2192256 for fair comparison with SIREN+WINNER"
+    },
+    "seed": 42,
+    "frequency": 109.0,
+    "optimizer": "adam",
+    "epochs_total": 200000,
+    "batch_size": 32768,
+    "learning_rate": 0.0001,
+    "lr_scheduler": "reduce_lr_plateau",
+    "decay": {
+        "type": "none",
+        "steps": 15000,
+        "rate": 0.95
+    },
+    "reduce_lr_plateau": {
+        "factor": 0.9,
+        "patience": 50000,
+        "min_lr": 1e-07,
+        "rlp_threshold": 0.0005
+    },
+    "active_callbacks": [
+        "reduce_lr_plateau"
+    ],
+    "points": {
+        "data": 10626,
+        "domain": 5000,
+        "boundary": 1000
+    },
+    "loss_weights": [
+        100000000.0,
+        100000000.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ],
+    "loss_option": "A \u2014 paper original: [1e9,1e9,1e4,1e4,1e4,1e4]",
+    "hankel_convention": "Hankel-1 (KRAKEN e^{-iwt})",
+    "pde_normalized": false,
+    "data_source": "simulation_S5twin (KRAKEN truth-env labels at many z_s, exp-S5 window geometry)",
+    "env_module": "TWIN",
+    "direction": "outbound",
+    "train_range_pct": 0,
+    "n_vla": 21,
+    "r_min_km": 1.0,
+    "r_max_km": 3.4200000762939453,
+    "zs_domain_note": "hardcoded [5, 215]m \u2014 PDE covers full zs for MF-MUSIC",
+    "short_tag": "g110x10e21_TsimD216.5",
+    "recipe": "sim",
+    "dataset_file": "S5twin_109hz_g110x10_r23zs22e21_TsimD216.5dc+0_NsimD216.5_ch5200F_max_abs_n10626_conjP.npz"
+}
