@@ -1,0 +1,112 @@
+{
+    "model_architecture": "Sparse_OceanPINN_3D",
+    "network": {
+        "num_layers": 5,
+        "hidden_neurons": 256,
+        "omega_0": 5.0
+    },
+    "winner": {
+        "enabled": true,
+        "s0": 1.0,
+        "s1": 0.1,
+        "description": "WINNER init: Gaussian noise added to weights of layers 1&2. Chandravamsi et al. (2025) \u2014 Spectral Bottleneck in SIRENs.",
+        "psi": 0.381104,
+        "s0_used": 1.0,
+        "s1_used": 0.1,
+        "winner_info": {
+            "layer1": {
+                "s": 1.0,
+                "eta_std": 0.2,
+                "fan_in": 3,
+                "w_bound": 0.33333333,
+                "ratio": 0.6,
+                "preact_std": 1.44222051
+            },
+            "layer2": {
+                "s": 0.1,
+                "eta_std": 0.02,
+                "fan_in": 256,
+                "w_bound": 0.03061862,
+                "ratio": 0.65319726,
+                "preact_std": 1.50996689
+            }
+        }
+    },
+    "seed": 42,
+    "symmetrize": false,
+    "frequency": 109.0,
+    "optimizer": "adam",
+    "epochs_adam": 700000,
+    "epochs_total": 200000,
+    "batch_size": 32768,
+    "points": {
+        "data": 10626,
+        "domain": 5000,
+        "boundary": 1000,
+        "resample_period": 50000
+    },
+    "learning_rate": 0.0001,
+    "decay": {
+        "type": "none",
+        "steps": 15000,
+        "rate": 0.95
+    },
+    "early_stopping": {
+        "patience": 50000,
+        "min_delta": 1e-15,
+        "monitor": "loss_train"
+    },
+    "reduce_lr_plateau": {
+        "factor": 0.9,
+        "patience": 50000,
+        "min_lr": 1e-07,
+        "rlp_threshold": 0.0005
+    },
+    "gradient_balancing": {
+        "alpha": 0.001,
+        "update_freq": 1000
+    },
+    "lbfgs": {
+        "max_iter": 30000,
+        "max_eval": null,
+        "tolerance_grad": 1e-08,
+        "tolerance_change": 1e-09,
+        "history_size": 100
+    },
+    "loss_weights": [
+        100000000.0,
+        100000000.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ],
+    "active_callbacks": [
+        "reduce_lr_plateau"
+    ],
+    "pde_normalized": false,
+    "pde_norm_factor": null,
+    "resampler": {
+        "method": "random",
+        "period": 50000,
+        "n_candidate": 20000,
+        "rar_n_add": 1000,
+        "rad_k": 1.0,
+        "rad_mode": "RAR-D",
+        "fi_threshold_pct": 90,
+        "fi_n_failure": 2500
+    },
+    "data_source": "simulation_S5twin (KRAKEN truth-env labels at many z_s, 11 VLA elements, exp-S5 window geometry)",
+    "env_module": "TWIN",
+    "direction": "outbound",
+    "train_range_pct": 0,
+    "n_vla": 21,
+    "r_min_km": 1.0,
+    "r_max_km": 3.4200000762939453,
+    "zs_domain_note": "zs in [5, 215] m nh\u01b0 005701; PDE ph\u1ee7 to\u00e0n zs cho MF-MUSIC",
+    "r_domain_note": "r_max = r_data_max (max range of training data); PDE sampling confined to data range [r_CPA, r_max]; no extrapolation zone \u2014 removed due to poor performance",
+    "short_tag": "g110x10e21_TsimD216.5",
+    "recipe": "sim",
+    "dataset_file": "S5twin_109hz_g110x10_r23zs22e21_TsimD216.5dc+0_NsimD216.5_ch5200F_max_abs_n10626_conjP.npz",
+    "gps_smooth_window": 0
+}
