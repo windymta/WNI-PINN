@@ -1,0 +1,63 @@
+{
+    "model_architecture": "Sparse_OceanPINN_3D_Sine",
+    "baseline": true,
+    "paper_reference": [
+        "Park et al. ICASSP 2025 - OceanPINN envelope smoothing",
+        "Park JASA 2025 - Physics-informed ML for MFP"
+    ],
+    "network": {
+        "type": "plainsine",
+        "num_layers": 5,
+        "hidden_neurons": 256,
+        "omega_0": null,
+        "note": "neurons increased 160\u2192256 for fair comparison with SIREN+WINNER"
+    },
+    "seed": 42,
+    "frequency": 109.0,
+    "optimizer": "adam",
+    "epochs_total": 200000,
+    "batch_size": 32768,
+    "learning_rate": 0.0001,
+    "lr_scheduler": "reduce_lr_plateau",
+    "decay": {
+        "type": "none",
+        "steps": 15000,
+        "rate": 0.95
+    },
+    "reduce_lr_plateau": {
+        "factor": 0.9,
+        "patience": 50000,
+        "min_lr": 1e-07,
+        "rlp_threshold": 0.0005
+    },
+    "active_callbacks": [
+        "reduce_lr_plateau"
+    ],
+    "points": {
+        "data": 504,
+        "domain": 5000,
+        "boundary": 1000
+    },
+    "loss_weights": [
+        100000.0,
+        100000.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ],
+    "loss_option": "A \u2014 paper original: [1e9,1e9,1e4,1e4,1e4,1e4]",
+    "hankel_convention": "Hankel-1 (KRAKEN e^{-iwt})",
+    "pde_normalized": false,
+    "dataset_file": "swellex_3D_real_s5_109hz_r0p0to3p5_snr-999db_approach_dr110m_vla21of21_src25_max_abs_n504.npz",
+    "data_source": "experimental",
+    "env_module": "S5",
+    "direction": "approach",
+    "train_range_pct": 2,
+    "n_vla": 21,
+    "r_min_km": 0.0,
+    "r_max_km": 3.5,
+    "zs_domain_note": "hardcoded [5, 215]m \u2014 PDE covers full zs for MF-MUSIC",
+    "save_every": 10000,
+    "stft_variant": "src25"
+}

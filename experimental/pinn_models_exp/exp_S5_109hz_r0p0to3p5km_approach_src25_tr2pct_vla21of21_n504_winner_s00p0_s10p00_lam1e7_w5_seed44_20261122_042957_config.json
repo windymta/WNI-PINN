@@ -1,0 +1,105 @@
+{
+    "model_architecture": "Sparse_OceanPINN_3D",
+    "network": {
+        "num_layers": 5,
+        "hidden_neurons": 256,
+        "omega_0": 5.0
+    },
+    "winner": {
+        "enabled": true,
+        "s0": 0.0,
+        "s1": 0.0,
+        "description": "WINNER init: Gaussian noise added to weights of layers 1&2. Chandravamsi et al. (2025) \u2014 Spectral Bottleneck in SIRENs.",
+        "psi": 0.513828,
+        "s0_used": 0.0,
+        "s1_used": 0.0,
+        "winner_info": {
+            "layer1": {
+                "s": 0.0,
+                "eta_std": 0.0,
+                "skipped": true
+            },
+            "layer2": {
+                "s": 0.0,
+                "eta_std": 0.0,
+                "skipped": true
+            }
+        }
+    },
+    "seed": 44,
+    "frequency": 109.0,
+    "optimizer": "adam",
+    "epochs_adam": 700000,
+    "epochs_total": 200000,
+    "batch_size": 32768,
+    "points": {
+        "data": 504,
+        "domain": 5000,
+        "boundary": 1000,
+        "resample_period": 50000
+    },
+    "learning_rate": 0.0001,
+    "decay": {
+        "type": "none",
+        "steps": 15000,
+        "rate": 0.95
+    },
+    "early_stopping": {
+        "patience": 50000,
+        "min_delta": 1e-15,
+        "monitor": "loss_train"
+    },
+    "reduce_lr_plateau": {
+        "factor": 0.9,
+        "patience": 50000,
+        "min_lr": 1e-07,
+        "rlp_threshold": 0.0005
+    },
+    "gradient_balancing": {
+        "alpha": 0.001,
+        "update_freq": 1000
+    },
+    "lbfgs": {
+        "max_iter": 30000,
+        "max_eval": null,
+        "tolerance_grad": 1e-08,
+        "tolerance_change": 1e-09,
+        "history_size": 100
+    },
+    "loss_weights": [
+        10000000.0,
+        10000000.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ],
+    "active_callbacks": [
+        "reduce_lr_plateau"
+    ],
+    "pde_normalized": false,
+    "pde_norm_factor": null,
+    "resampler": {
+        "method": "random",
+        "period": 50000,
+        "n_candidate": 20000,
+        "rar_n_add": 1000,
+        "rad_k": 1.0,
+        "rad_mode": "RAR-D",
+        "fi_threshold_pct": 90,
+        "fi_n_failure": 2500
+    },
+    "data_source": "experimental",
+    "env_module": "S5",
+    "direction": "approach",
+    "train_range_pct": 2,
+    "n_vla": 21,
+    "r_min_km": 0.0,
+    "r_max_km": 3.5,
+    "zs_domain_note": "hardcoded [5, 215]m \u2014 PDE covers full zs for MF-MUSIC",
+    "r_domain_note": "r_max = r_data_max (max range of training data); PDE sampling confined to data range [r_CPA, r_max]; no extrapolation zone \u2014 removed due to poor performance",
+    "save_every": 10000,
+    "dataset_file": "swellex_3D_real_s5_109hz_r0p0to3p5_snr-999db_approach_dr110m_vla21of21_src25_max_abs_n504.npz",
+    "stft_variant": "src25",
+    "gps_smooth_window": 0
+}
